@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Add Category{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <form action="" method="POST">
+        {% csrf_token %}
+        <h1>Add Equipment</h1>
+        <div class="row  row-cols-md-1 row-cols-sm-1 gy-4">
+            <div>
+                <label for="category_id">Category </label>
+                <select name="category_id" id="category_id" class="form-select" required>
+                    <option value="" disabled selected>Select Status</option>
+                    {% for Category in categories %}
+                        <option value="{{ Category.category_id }}">{{ Category.category_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="equipment_name">Equipment Name</label>
+                <input type="text" name="equipment_name" id="equipment_name" class="form-control" required> </textarea>
+            </div>
+            <div>
+                <label for="serial_number">Serial Number</label>
+                <input type="text" name="serial_number" id="serial_number" class="form-control" required> </textarea>
+            </div>
+            <div>
+                <label for="purchase_date">Purchase Date</label>
+                <input type="date" name="purchase_date" id="purchase_date" class="form-control" required> </textarea>
+            </div>
+            <div>
+                <label for="purchase_cost">Purchase Cost</label>
+                <input type="number" name="purchase_cost" id="purchase_cost" class="form-control" required> </textarea>
+            </div>
+            <div>
+                <!-- ENUM('active', 'inactive', 'maintenance', 'retired') -->
+                <label for="current_status">Current Status</label>
+                <select name="current_status" id=current_status class="form-control" required>
+                    <option value="" disabled selected>Select Option</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                    <option value="maintenance">Maintenance</option>
+                    <option value="retired">Retired</option>
+                </select>
+            </div>
+        <div>
+                
+                <label for="location">Location</label>
+                <input type="text" name="location" id="location" class="form-control" required> </textarea>
+            </div>
+            <div>
+                <button type="submit" class="btn btn-success mt-3">Add Equipment</button>
+            </div>
+
+        </div>
+    </form>
+
+
+
+
+</div>
+
+
+
+{% endblock %}

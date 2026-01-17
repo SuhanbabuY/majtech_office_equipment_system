@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Edit maintenance_type{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <form action="" method="POST">
+        {% csrf_token %}
+        <h1>Edit Maintenance</h1>
+        <div class="row  row-cols-md-2 row-cols-sm-1 gy-4">
+            <div>
+                <label for="equipment_id">Equipment </label>
+                <select name="equipment_id" id="equipment_id" class="form-select" required>
+                    <option value="" disabled selected>Select Equipment</option>
+                    {% for equipment in equipments %}
+                    <option value="{{ equipment.equipment_id }}">{{ equipment.equipment_name }}</option>
+                    {% endfor %}
+                </select>
+                <script>
+                    document.getElementById('equipment_id').value = '{{ maintenance.equipment_id }}';
+                </script>
+            </div>
+            <div>
+                <label for="maintenance_date">Maintenance Date</label>
+                <input type="date" name="maintenance_date" id="maintenance_date" value="{{ maintenance.maintenance_date }}" class="form-control" required >
+                </textarea>
+            </div>
+            <div>
+                <select name="maintenance_type" id="maintenance_type" class="form-control" required>
+                    <option value="" disabled selected>Select Option</option>
+                    <option value="routine">Routine</option>
+                    <option value="repair">Repair</option>
+                    <option value="inspection">Inspection</option>
+                </select>
+                <script> 
+                    document.getElementById('maintenance_type').value = '{{ maintenance.maintenance_type }}';
+                </script>
+
+
+            </div>
+            <div>
+                <label for="description">Description</label>
+                <textarea name="description" id="description" class="form-control required">{{ maintenance.description }}</textarea>
+            </div>
+            <div>
+                <label for="cost">Cost</label>
+                <input type="number" name="cost" id="cost" value="{{ maintenance.cost }}" class="form-control" required>
+            </div>
+
+            <div>
+
+                <label for="performed_by">Performed By</label>
+                <input type="text" name="performed_by" id="performed_by" value="{{ maintenance.performed_by }}" class="form-control" required>
+            </div>
+            <div>
+                <button type="submit" class="btn btn-success mt-3">Save </button>
+            </div>
+
+        </div>
+    </form>
+
+
+
+
+</div>
+
+
+
+{% endblock %}

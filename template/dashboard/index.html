@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Maintenance Dashboard{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top:30px;">
+
+    <h1 style="text-align:center; margin-bottom:30px;">Dashboard</h1>
+
+    <div class="row" style="row-gap:30px;">
+
+        <!-- Category -->
+        <div class="col-md-6 col-sm-12">
+            <div style="
+                background-color:#e9f4ff;
+                border-radius:16px;
+                padding:30px;
+                text-align:center;
+                box-shadow:0 6px 16px rgba(0,123,255,0.15);
+                transition:0.3s;
+            ">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="#0d6efd" viewBox="0 -960 960 960">
+                    <path d="m260-520 220-360 220 360H260Z" />
+                </svg>
+                <h4 style="margin-top:15px;">Category</h4>
+                <h2 style="color:#0d6efd; font-weight:bold;">
+                    {{ dashboard.category }}
+                </h2>
+            </div>
+        </div>
+
+        <!-- Equipment -->
+        <div class="col-md-6 col-sm-12">
+            <div style="
+                background-color:#e9f4ff;
+                border-radius:16px;
+                padding:30px;
+                text-align:center;
+                box-shadow:0 6px 16px rgba(0,123,255,0.15);
+            ">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="#0d6efd" viewBox="0 -960 960 960">
+                    <path d="M754-81 522-296l85-85 204 204-85 85Z" />
+                </svg>
+                <h4 style="margin-top:15px;">Equipment</h4>
+                <h2 style="color:#0d6efd; font-weight:bold;">
+                    {{ dashboard.equipment }}
+                </h2>
+            </div>
+        </div>
+
+        <!-- Maintenance -->
+        <div class="col-md-6 col-sm-12">
+            <div style="
+                background-color:#e9f4ff;
+                border-radius:16px;
+                padding:30px;
+                text-align:center;
+                box-shadow:0 6px 16px rgba(0,123,255,0.15);
+            ">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="#0d6efd" viewBox="0 -960 960 960">
+                    <path d="M205-80l212-212h85l34-34-165-165Z" />
+                </svg>
+                <h4 style="margin-top:15px;">Maintenance</h4>
+                <h2 style="color:#0d6efd; font-weight:bold;">
+                    {{ dashboard.maintenance }}
+                </h2>
+            </div>
+        </div>
+
+        <!-- Maintenance Cost -->
+        <div class="col-md-6 col-sm-12">
+            <div style="
+                background-color:#e9f4ff;
+                border-radius:16px;
+                padding:30px;
+                text-align:center;
+                box-shadow:0 6px 16px rgba(0,123,255,0.15);
+            ">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="#0d6efd" viewBox="0 -960 960 960">
+                    <path d="M441-120v-86q-53-12-91.5-46T293-348Z" />
+                </svg>
+                <h4 style="margin-top:15px;">Maintenance Cost</h4>
+                <h2 style="color:#0d6efd; font-weight:bold;">
+                    ₹ {{ dashboard.maintenance_cost|floatformat:2 }}
+                </h2>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
